@@ -1,42 +1,22 @@
-build_platform:
-  linux_aarch64: linux_64
-  linux_ppc64le: linux_64
-  linux_riscv64: linux_64
 conda_build:
   pkg_format: '2'
 conda_build_tool: rattler-build
-conda_forge_output_validation: true
+conda_forge_output_validation: false
 conda_install_tool: pixi
 github:
   branch_name: main
   tooling_branch_name: main
+  user_or_org: ramona-oss
 github_actions:
-  timeout_minutes: 720
-  triggers:
-  - push
-  - pull_request
+  timeout_minutes: 360
 provider:
   linux_64: github_actions
-  linux_aarch64: default
-  osx_arm64: default
-  win_64: github_actions
 test: native_and_emulated
+upload_on_branch: main
 workflow_settings:
-  build_workspace_dir:
-  - os: win
-    provider: azure
-    value: C:\bld\
-  free_disk_space:
-  - provider: azure
-    value: quick
+  # GitHub's standard runners have 4 cores, 16 GB of memory and little free disk space
+  free_disk_space: max
   pagefile_size:
   - os: linux
-    provider: azure
-    value: 10
-  - os: win
-    provider: azure
     value: 16
-  tools_install_dir:
-  - os: win
-    provider: azure
-    value: C:\Miniforge
+  store_build_artifacts: true

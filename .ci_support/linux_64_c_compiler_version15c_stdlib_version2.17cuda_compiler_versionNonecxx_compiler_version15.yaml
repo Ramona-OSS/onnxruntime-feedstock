@@ -11,7 +11,7 @@ c_stdlib_version:
 channel_sources:
 - conda-forge
 channel_targets:
-- conda-forge main
+- ramonaoptics main
 cuda_compiler:
 - cuda-nvcc
 cuda_compiler_version:
@@ -24,8 +24,6 @@ cxx_compiler_version:
 - '15'
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
-github_actions_labels:
-- namespace-profile-16cpu-on-linux-64
 libabseil:
 - '20260817'
 libprotobuf:
@@ -38,14 +36,12 @@ pin_run_as_build:
     max_pin: x.x
 python:
 - 3.11.* *_cpython
-- 3.12.* *_cpython
-- 3.13.* *_cp313
 - 3.14.* *_cp314
 - 3.15.* *_cp315
 re2:
 - 2025.11.05
 suffix:
-- -novec
+- ''
 target_platform:
 - linux-64
 zip_keys:
