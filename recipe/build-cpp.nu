@@ -124,19 +124,23 @@ if $is_osx {
 
 if $cuda_enabled {
     let cuda_major = ($cuda_version | split row "." | first)
+    # Ramona Optics: fewer architectures, to build within GitHub's 6 hour limit. 80 runs
+    # on every Ampere GPU. The entries without -real also embed PTX, which the driver
+    # compiles for the GPUs that have no native code here (90, 100, 110).
+    let ramona_arch_list = "75-real;80;89-real;120"
     let cuda_arch_list = if $cuda_version == "12.9" {
         if $is_win {
             # SM 100+ (Blackwell) triggers a broken asm in CUDA 12.9 clusterlaunchcontrol.h on Windows, fixed in 13.0
             "70-real;75-real;80-real;86-real;89-real;90-real"
         } else {
-            "70-real;75-real;80-real;86-real;89-real;90-real;100-real;120"
+            $ramona_arch_list
         }
     } else if $cuda_major == "13" {
         if $is_win {
             # SM 110 (Thor) is Linux-only.
             "75-real;80-real;86-real;89-real;90-real;100-real;120"
         } else {
-            "75-real;80-real;86-real;89-real;90-real;100-real;110-real;120"
+            $ramona_arch_list
         }
     } else {
         error make {msg: $"no CUDA architecture list exists for CUDA v($cuda_version); add one to 'build-cpp.nu'"}

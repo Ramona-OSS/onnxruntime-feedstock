@@ -2,14 +2,15 @@ context:
   version: "1.32.0"
   # The staging output builds the Python bindings for this version only; the
   # onnxruntime output rebuilds them for each Python version.
-  # linux-riscv64 has no Python older than 3.14.
-  staging_python: ${{ "3.14" if target_platform == "linux-riscv64" else "3.13" }}
+  staging_python: "3.14"
   suffix: ${{ suffix | default("") }}
   novec: ${{ suffix == "-novec" }}
   cuda_enabled: ${{ cuda_compiler_version != "None" }}
-  # conda-forge's TensorRT needs glibc 2.28, which only the CUDA 13 builds target.
-  tensorrt_enabled: ${{ linux and cuda_compiler_version == "13.4" }}
-  build_number_base: 1
+  # Ramona Optics: not built, to fit in GitHub's 6 hour limit
+  tensorrt_enabled: false
+  # Ramona Optics: start at 100, to tell our builds from conda-forge's. CPU builds are
+  # 100 and up, CUDA builds 300 and up.
+  build_number_base: 100
   build_number: ${{ build_number_base + (200 if cuda_enabled else 0) }}
   build_ext: ${{ ("cuda" ~ (cuda_compiler_version | replace(".", ""))) if cuda_enabled else "cpu" }}
 
@@ -60,6 +61,8 @@ source:
 build:
   number: ${{ build_number }}
   skip:
+    # Ramona Optics: only linux-64
+    - target_platform != "linux-64"
     # Since 1.11, power9 seems to be required.
     - ppc64le
     - osx and x86_64
@@ -254,6 +257,8 @@ outputs:
       name: onnxruntime${{ suffix }}
     inherit: onnxruntime${{ suffix }}-build
     build:
+      skip:
+        - match(python, "<3.14")
       string: py${{ python | version_to_buildstring }}h${{ hash }}_${{ build_number }}_${{ build_ext }}
       script:
         interpreter: nu
