@@ -1,13 +1,17 @@
+DOCKER_PLATFORM:
+- linux/amd64
 c_compiler:
-- vs
+- gcc
 c_compiler_version:
-- '2022'
+- '15'
 c_stdlib:
-- vs
+- sysroot
+c_stdlib_version:
+- '2.28'
 channel_sources:
 - conda-forge
 channel_targets:
-- conda-forge main
+- ramonaoptics main
 cuda_compiler:
 - cuda-nvcc
 cuda_compiler_version:
@@ -15,11 +19,11 @@ cuda_compiler_version:
 cudnn:
 - '9'
 cxx_compiler:
-- vs
+- gxx
 cxx_compiler_version:
-- '2022'
-github_actions_labels:
-- namespace-profile-16cpu-on-win-64
+- '15'
+docker_image:
+- quay.io/condaforge/linux-anvil-x86_64:alma10
 libabseil:
 - '20260817'
 libprotobuf:
@@ -32,8 +36,6 @@ pin_run_as_build:
     max_pin: x.x
 python:
 - 3.11.* *_cpython
-- 3.12.* *_cpython
-- 3.13.* *_cp313
 - 3.14.* *_cp314
 - 3.15.* *_cp315
 re2:
@@ -41,6 +43,11 @@ re2:
 suffix:
 - ''
 target_platform:
-- win-64
+- linux-64
+zip_keys:
+- - c_compiler_version
+  - cxx_compiler_version
+  - c_stdlib_version
+  - cuda_compiler_version
 zlib:
 - '1'
